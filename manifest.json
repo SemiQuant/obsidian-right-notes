@@ -1,0 +1,10 @@
+{
+  "id": "right-notes",
+  "name": "Right Notes",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Click anywhere, press one key, and type a note that sits in a column on the right, level with that spot.",
+  "author": "SemiQuant",
+  "authorUrl": "https://github.com/SemiQuant",
+  "isDesktopOnly": false
+}

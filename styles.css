@@ -1,0 +1,102 @@
+body {
+  --rnote-width: 220px;
+  --rnote-gap: 24px;
+}
+
+/* Editor: every line gives up room on its right for the column.
+   (Obsidian forces margin:0 on lines, so this uses padding.) */
+.markdown-source-view.mod-cm6 .cm-content.rnote-has > .cm-line {
+  padding-right: calc(var(--rnote-width) + var(--rnote-gap)) !important;
+}
+
+/* Reading view: same room, taken from each section */
+.markdown-preview-view .markdown-preview-sizer:has(.rnote) > div:not(.mod-header):not(.mod-footer) {
+  padding-right: calc(var(--rnote-width) + var(--rnote-gap));
+  box-sizing: border-box;
+}
+.rnote-block {
+  position: relative;
+}
+
+/* Shared look of a note */
+.rnote {
+  position: absolute;
+  width: var(--rnote-width);
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  text-indent: 0;
+  font-size: calc(var(--font-text-size) * 0.85);
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--text-muted);
+  border-left: 2px solid var(--background-modifier-border);
+  padding-left: 8px;
+  z-index: 1;
+}
+
+/* Editor: pinned to the right edge of its line, level with where it sits */
+.markdown-source-view .rnote-anchor .rnote {
+  right: 0;
+}
+
+/* Reading view: in the room to the right of the paragraph */
+.markdown-preview-view .rnote {
+  left: calc(100% + var(--rnote-gap));
+}
+
+/* The editable box looks like plain text */
+.rnote-input {
+  display: block;
+  width: 100%;
+  min-height: 1.35em;
+  margin: 0;
+  padding: 0;
+  border: none !important;
+  outline: none;
+  box-shadow: none !important;
+  background: transparent !important;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.rnote-input:focus {
+  color: var(--text-normal);
+}
+.rnote:focus-within {
+  border-left-color: var(--interactive-accent);
+}
+
+/* Reading view tables: let the note escape the table to reach the column */
+.rnote-static {
+  position: static !important;
+}
+.markdown-preview-view .rnote.rnote-cell {
+  left: auto;
+  right: 0;
+}
+
+/* Let notes in table cells reach the column */
+.rnote-unclip {
+  overflow: visible !important;
+}
+
+/* Note boxes grow with their text */
+.rnote-input {
+  field-sizing: content;
+}
+
+/* Live Preview table that is not being edited: the note is plain rendered text */
+.markdown-source-view .rnote.rnote-cell {
+  top: auto;
+}
+
+/* Obsidian's table box clips its overflow; open it when it holds a note
+   (done in CSS because Obsidian resets the table's classes when it redraws) */
+.markdown-source-view.mod-cm6 .cm-table-widget:has(.rnote),
+.markdown-source-view.mod-cm6 .cm-table-widget:has(.rnote) .table-wrapper,
+.markdown-source-view.mod-cm6 .cm-table-widget:has(.rnote) .cm-scroller {
+  overflow: visible !important;
+}
