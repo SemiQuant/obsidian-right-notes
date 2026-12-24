@@ -1,6 +1,6 @@
 # Right Notes
 
-Click anywhere in a note, press one key, and type. Your note shows up in a narrow column on the right, level with the spot you clicked, the way margin notes work in OneNote.
+Click anywhere in a note, press one key, and type. Your note shows up in a narrow column on the right, level with the spot you clicked, the way margin notes work in OneNote. The notes are part of the page, so they scroll with the main page and stay next to the text they belong to.
 
 ![Right Notes demo](docs/demo.gif)
 
