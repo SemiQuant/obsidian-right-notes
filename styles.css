@@ -3,11 +3,8 @@ body {
   --rnote-gap: 24px;
 }
 
-/* Editor: every line gives up room on its right for the column.
-   (Obsidian forces margin:0 on lines, so this uses padding.) */
-.markdown-source-view.mod-cm6 .cm-content.rnote-has > .cm-line {
-  padding-right: calc(var(--rnote-width) + var(--rnote-gap)) !important;
-}
+/* Editor: room for the column is reserved as padding on the editor content
+   (set from main.js), so lines need nothing extra here. */
 
 /* Reading view: same room, taken from each section */
 .markdown-preview-view .markdown-preview-sizer:has(.rnote) > div:not(.mod-header):not(.mod-footer) {
